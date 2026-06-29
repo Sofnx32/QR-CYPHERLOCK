@@ -2,14 +2,15 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /* Evita que el padding rompa los anchos */
+  box-sizing: border-box;
 }
 
 body {
   background-color: #0F172A;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; /* Tipografía del sistema moderna */
-  color: #F8FAFC; /* Color de texto base claro para fondo oscuro */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #F8FAFC;
   min-height: 100vh;
+  overflow: hidden; /* Evita scroll global */
 }
 
 /* Contenedor Principal */
@@ -18,102 +19,114 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  padding: 20px; /* Evita que la tarjeta toque los bordes en celulares */
+  padding: 16px;
 }
 
-/* Tarjeta (Card) */
+/* Tarjeta - Adaptada para ser pantalla completa */
 .card {
-  background-color: #1E293B; /* Cambiado a gris oscuro para un modo oscuro elegante que combine con el fondo */
+  background-color: #1E293B;
   width: 100%;
-  max-width: 420px; /* La hace responsiva en pantallas pequeñas */
-  padding: 40px 30px;
-  border-radius: 24px;
-  text-align: center;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-  border: 1px solid #334155; /* Sutil borde para dar profundidad */
-}
-
-/* Secciones de la Tarjeta */
-.card-header, .card-body, .card-footer {
+  max-width: 420px;
+  height: 100vh;           /* Ocupa toda la pantalla */
+  max-height: 100vh;
+  padding: 32px 24px;
+  border-radius: 0;        /* Sin bordes redondeados en móvil */
   display: flex;
   flex-direction: column;
-  align-items: center;
+  box-shadow: none;
+  border: none;
 }
 
-/* Elementos Internos */
+/* Header */
+.card-header {
+  flex-shrink: 0;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
 .logo {
-  width: 130px;
-  height: 130px;
+  width: 118px;
+  height: 118px;
   object-fit: contain;
-  margin-bottom: 16px;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1)); /* Sombra suave al logo */
+  margin-bottom: 12px;
 }
 
 h1 {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
-  color: #38BDF8; /* Un azul celeste que resalta mejor sobre fondo oscuro */
-  letter-spacing: -0.5px;
+  color: #38BDF8;
 }
 
 .subtitulo {
-  font-size: 16px;
-  color: #94A3B8; /* Gris suave legible */
-  margin-top: 6px;
-  font-weight: 500;
+  font-size: 15.5px;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+/* Body */
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .descripcion {
   font-size: 15px;
   color: #CBD5E1;
-  margin-top: 24px;
-  line-height: 1.6;
+  line-height: 1.55;
+  margin-bottom: 24px;
+  padding: 0 10px;
 }
 
-/* Botón de Descarga */
+/* QR */
+.qr-container {
+  background-color: #F1F5F9;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.qr-container svg {
+  width: 195px;
+  height: 195px;
+}
+
+/* Footer con botón */
+.card-footer {
+  flex-shrink: 0;
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
 .btn-descarga {
-  margin-top: 32px;
   width: 100%;
-  padding: 16px;
-  font-size: 16px;
+  padding: 18px;
+  font-size: 17px;
   font-weight: 600;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   background-color: #2563EB;
   color: #FFFFFF;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease; /* Transiciones suaves */
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
 }
 
-.btn-descarga:hover {
-  background-color: #1D4ED8;
-}
-
-.btn-descarga:active {
-  transform: scale(0.98); /* Efecto de "presionado" al hacer clic */
-}
-
-/* ... Todo tu CSS anterior se mantiene igual ... */
-
-/* Contenedor del QR */
-.qr-container {
-  background-color: #0F172A; /* Fondo oscuro contrastante para el QR */
-  padding: 16px;
-  border-radius: 16px;
-  margin-top: 24px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid #334155;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* Diseño Responsivo: Ocultar QR en celulares */
-@media (max-width: 480px) {
-  .qr-container {
-    display: none; /* En celular el QR desaparece y solo queda el botón */
+/* ==================== RESPONSIVE ==================== */
+@media (min-width: 481px) {
+  .card {
+    height: auto;
+    max-height: none;
+    border-radius: 24px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    border: 1px solid #334155;
   }
-  .descripcion {
-    margin-bottom: 10px; /* Ajuste de espacio */
+  
+  .qr-container svg {
+    width: 210px;
+    height: 210px;
   }
 }
