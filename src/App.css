@@ -1,0 +1,119 @@
+/* Reseteo y Estilos Globales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Evita que el padding rompa los anchos */
+}
+
+body {
+  background-color: #0F172A;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; /* Tipografía del sistema moderna */
+  color: #F8FAFC; /* Color de texto base claro para fondo oscuro */
+  min-height: 100vh;
+}
+
+/* Contenedor Principal */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px; /* Evita que la tarjeta toque los bordes en celulares */
+}
+
+/* Tarjeta (Card) */
+.card {
+  background-color: #1E293B; /* Cambiado a gris oscuro para un modo oscuro elegante que combine con el fondo */
+  width: 100%;
+  max-width: 420px; /* La hace responsiva en pantallas pequeñas */
+  padding: 40px 30px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  border: 1px solid #334155; /* Sutil borde para dar profundidad */
+}
+
+/* Secciones de la Tarjeta */
+.card-header, .card-body, .card-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Elementos Internos */
+.logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1)); /* Sombra suave al logo */
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #38BDF8; /* Un azul celeste que resalta mejor sobre fondo oscuro */
+  letter-spacing: -0.5px;
+}
+
+.subtitulo {
+  font-size: 16px;
+  color: #94A3B8; /* Gris suave legible */
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.descripcion {
+  font-size: 15px;
+  color: #CBD5E1;
+  margin-top: 24px;
+  line-height: 1.6;
+}
+
+/* Botón de Descarga */
+.btn-descarga {
+  margin-top: 32px;
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease; /* Transiciones suaves */
+}
+
+.btn-descarga:hover {
+  background-color: #1D4ED8;
+}
+
+.btn-descarga:active {
+  transform: scale(0.98); /* Efecto de "presionado" al hacer clic */
+}
+
+/* ... Todo tu CSS anterior se mantiene igual ... */
+
+/* Contenedor del QR */
+.qr-container {
+  background-color: #0F172A; /* Fondo oscuro contrastante para el QR */
+  padding: 16px;
+  border-radius: 16px;
+  margin-top: 24px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #334155;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Diseño Responsivo: Ocultar QR en celulares */
+@media (max-width: 480px) {
+  .qr-container {
+    display: none; /* En celular el QR desaparece y solo queda el botón */
+  }
+  .descripcion {
+    margin-bottom: 10px; /* Ajuste de espacio */
+  }
+}
